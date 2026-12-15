@@ -57,9 +57,6 @@
     grid-auto-rows: max-content;
     gap: 1rem;
 }
-.page-list .level-container .level .video {
-    aspect-ratio: 16/9;
-}
 .page-list .level-container .level .stats {
     display: flex;
     justify-content: space-evenly;

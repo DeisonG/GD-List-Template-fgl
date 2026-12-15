@@ -1,5 +1,4 @@
 import { store } from "../main.js";
-import { embed } from "../util.js";
 import { score } from "../score.js";
 import { fetchEditors, fetchList } from "../content.js";
 
@@ -39,8 +38,7 @@ export default {
             <div class="level-container">
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
-                    <LevelAuthors :author="level.author" :creators="level.creators" :verifier="level.verifier"></LevelAuthors>
-                    <iframe class="video" id="videoframe" :src="video" frameborder="0"></iframe>
+                    <LevelAuthors :author="level.author" :creators="level.creators"></LevelAuthors>
                     <ul class="stats">
                         <li>
                             <div class="type-title-sm">Points when completed</div>
@@ -140,17 +138,6 @@ export default {
         level() {
             return this.list[this.selected][0];
         },
-        video() {
-            if (!this.level.showcase) {
-                return embed(this.level.verification);
-            }
-
-            return embed(
-                this.toggledShowcase
-                    ? this.level.showcase
-                    : this.level.verification
-            );
-        },
     },
     async mounted() {
         // Hide loading spinner
@@ -178,7 +165,6 @@ export default {
         this.loading = false;
     },
     methods: {
-        embed,
         score,
     },
 };
